@@ -1,0 +1,88 @@
+<div class="rounded-2xl border border-gray-100 bg-gray-50 p-5">
+  <h3 class="text-sm font-semibold text-gray-900">Apply for this job</h3>
+  <p class="text-xs text-gray-500 mt-1">Fields marked * are required.</p>
+
+  <form class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4"
+        [formGroup]="form"
+        (ngSubmit)="submit()">
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Name *</label>
+      <input formControlName="name"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.name.touched && f.name.invalid" class="text-xs text-red-600 mt-1">Name is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Email *</label>
+      <input formControlName="email"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.email.touched && f.email.invalid" class="text-xs text-red-600 mt-1">Enter a valid email.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Phone *</label>
+      <input formControlName="phone"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.phone.touched && f.phone.invalid" class="text-xs text-red-600 mt-1">Phone is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Country *</label>
+      <input formControlName="country"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.country.touched && f.country.invalid" class="text-xs text-red-600 mt-1">Country is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Education *</label>
+      <input formControlName="education"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.education.touched && f.education.invalid" class="text-xs text-red-600 mt-1">Education is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Current Position *</label>
+      <input formControlName="currentPosition"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.currentPosition.touched && f.currentPosition.invalid"
+         class="text-xs text-red-600 mt-1">Current position is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">Company *</label>
+      <input formControlName="company"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+      <p *ngIf="f.company.touched && f.company.invalid" class="text-xs text-red-600 mt-1">Company is required.</p>
+    </div>
+
+    <div>
+      <label class="text-xs font-medium text-gray-700">CV Upload (PDF/DOC) max 3MB *</label>
+      <input type="file"
+             (change)="onFileSelected($event)"
+             accept=".pdf,.doc,.docx"
+             class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm" />
+
+      <p *ngIf="form.errors?.['invalidFileType']" class="text-xs text-red-600 mt-1">Invalid file type. Upload PDF/DOC.</p>
+      <p *ngIf="form.errors?.['fileTooLarge']" class="text-xs text-red-600 mt-1">File too large. Max 3MB.</p>
+      <p *ngIf="f.cv.touched && f.cv.invalid" class="text-xs text-red-600 mt-1">CV is required.</p>
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="text-xs font-medium text-gray-700">Cover Letter *</label>
+      <textarea formControlName="coverLetter" rows="4"
+                class="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm"></textarea>
+      <p *ngIf="f.coverLetter.touched && f.coverLetter.invalid"
+         class="text-xs text-red-600 mt-1">Cover letter is required.</p>
+    </div>
+
+    <div class="md:col-span-2 flex justify-end mt-2">
+      <button type="submit"
+              [disabled]="loading"
+              class="rounded-2xl px-6 py-3 text-sm font-medium text-white bg-gray-900 hover:bg-black disabled:opacity-50">
+        {{ loading ? 'Submitting…' : 'Submit Application' }}
+      </button>
+    </div>
+
+  </form>
+</div>

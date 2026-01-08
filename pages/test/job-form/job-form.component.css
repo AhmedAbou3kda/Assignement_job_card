@@ -1,0 +1,23 @@
+.content {
+  padding: 5px;
+}
+.btns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btns .btn {
+  width: 48%;
+  background-color: #0a2440;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  padding: 5px 0;
+}
+
+.btns .btn.bg-white {
+  background-color: white;
+  color: #0a2440;
+  border: 2px solid #0a2440;
+}
